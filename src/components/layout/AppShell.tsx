@@ -9,8 +9,8 @@ export function AppShell() {
   const location = useLocation()
 
   return (
-    <div className="safe-shell relative flex h-dvh max-h-dvh overflow-hidden bg-ink text-snow">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    <div className="fixed inset-0 flex overflow-hidden bg-ink text-snow">
+      <div className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block" aria-hidden>
         <div className="absolute -left-24 -top-28 h-80 w-80 rounded-full bg-sky/20 blur-3xl animate-aurora" />
         <div
           className="absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-cobalt/25 blur-3xl animate-aurora"

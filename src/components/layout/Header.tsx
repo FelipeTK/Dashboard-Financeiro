@@ -28,9 +28,10 @@ export function Header() {
 
   return (
     <>
-      <header className="relative z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line-soft bg-surface px-4 pt-safe sm:px-6 lg:bg-surface/70 lg:backdrop-blur-xl lg:pt-0">
+      <header className="relative z-30 shrink-0 border-b border-line-soft bg-surface pt-[env(safe-area-inset-top)] lg:bg-surface/70 lg:pt-0 lg:backdrop-blur-xl">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-sky/30 to-transparent" />
 
+        <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <div className="relative" ref={menuRef}>
             <motion.button
@@ -102,6 +103,7 @@ export function Header() {
 
         <div className="flex flex-1 justify-end">
           <SearchBar />
+        </div>
         </div>
       </header>
 

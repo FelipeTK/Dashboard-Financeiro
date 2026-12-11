@@ -43,7 +43,12 @@ export function HomePage() {
           transition={{ delay: 0.32 }}
           className="relative mx-auto mt-5 max-w-md text-sm leading-relaxed text-fog sm:text-base"
         >
-          Use o menu lateral ou a busca no topo para navegar pelas interfaces da plataforma.
+          <span className="lg:hidden">
+            Use a barra inferior ou a busca para navegar pela plataforma.
+          </span>
+          <span className="hidden lg:inline">
+            Use o menu lateral ou a busca no topo para navegar pelas interfaces da plataforma.
+          </span>
         </motion.p>
 
         <motion.div

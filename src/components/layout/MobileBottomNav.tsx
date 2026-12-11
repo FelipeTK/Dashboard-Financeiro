@@ -85,7 +85,7 @@ export function MobileBottomNav() {
 
   return (
     <>
-      <nav className="relative z-30 shrink-0 border-t border-line-soft bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <nav className="mobile-tabbar z-40 shrink-0 border-t border-line-soft bg-surface lg:hidden">
         <div className="grid h-16 grid-cols-4 px-1">
           {TABS.map((tab) => {
             const Icon = tab.icon

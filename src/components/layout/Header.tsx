@@ -28,7 +28,7 @@ export function Header() {
 
   return (
     <>
-      <header className="relative z-30 shrink-0 border-b border-line-soft bg-surface pt-[env(safe-area-inset-top)] lg:bg-surface/70 lg:pt-0 lg:backdrop-blur-xl">
+      <header className="mobile-topbar relative z-30 shrink-0 border-b border-line-soft bg-surface lg:bg-surface/70 lg:backdrop-blur-xl">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-sky/30 to-transparent" />
 
         <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
@@ -46,10 +46,10 @@ export function Header() {
                   <img
                     src={avatarUrl}
                     alt={displayName}
-                    className="h-9 w-9 rounded-full object-cover shadow-[0_0_18px_rgba(126,184,255,0.35)]"
+                    className="h-9 w-9 rounded-full object-cover lg:shadow-[0_0_18px_rgba(126,184,255,0.35)]"
                   />
                 ) : (
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky to-cobalt font-display text-sm font-bold text-ink shadow-[0_0_18px_rgba(126,184,255,0.35)]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky to-cobalt font-display text-sm font-bold text-ink lg:shadow-[0_0_18px_rgba(126,184,255,0.35)]">
                     {initial}
                   </div>
                 )}

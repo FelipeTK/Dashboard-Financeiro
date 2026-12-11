@@ -22,12 +22,14 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 function applyTheme(theme: ThemeMode) {
   document.documentElement.dataset.theme = theme
   document.documentElement.style.colorScheme = theme
-  const themeColor = theme === 'light' ? '#eef3fa' : '#05070d'
-  const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', themeColor)
+  const themeColor = theme === 'light' ? '#ffffff' : '#0c1220'
+  document.documentElement.style.backgroundColor = themeColor
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute('content', themeColor)
+  })
   const statusBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
-  // black-translucent deixa o conteúdo sob a Dynamic Island; safe-area no AppShell compensa.
-  if (statusBar) statusBar.setAttribute('content', 'black-translucent')
+  // Opaca: black-translucent desenha um borrão em volta da câmera do iPhone.
+  if (statusBar) statusBar.setAttribute('content', theme === 'light' ? 'default' : 'black')
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

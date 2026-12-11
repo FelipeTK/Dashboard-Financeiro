@@ -9,7 +9,7 @@ export function AppShell() {
   const location = useLocation()
 
   return (
-    <div className="fixed inset-0 flex overflow-hidden bg-ink text-snow">
+    <div className="phone-frame flex h-full min-h-0 w-full flex-col overflow-hidden bg-surface text-snow lg:flex-row lg:bg-ink">
       <div className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block" aria-hidden>
         <div className="absolute -left-24 -top-28 h-80 w-80 rounded-full bg-sky/20 blur-3xl animate-aurora" />
         <div
@@ -26,7 +26,7 @@ export function AppShell() {
       <div className="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <Header />
 
-        <main className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain scrollbar-thin">
+        <main className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain bg-ink scrollbar-thin">
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}

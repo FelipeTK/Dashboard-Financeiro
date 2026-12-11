@@ -59,7 +59,6 @@
   html {
     color-scheme: light;
     height: 100%;
-    height: 100dvh;
     background: var(--color-ink);
     touch-action: manipulation;
     -webkit-text-size-adjust: 100%;
@@ -96,8 +95,6 @@
   body {
     margin: 0;
     height: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
     font-family: var(--font-sans);
     background: var(--color-ink);
     color: var(--color-snow);
@@ -111,10 +108,22 @@
 
   #root {
     height: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
     overflow: hidden;
     background: var(--color-ink);
+  }
+
+  @media (max-width: 1023px) {
+    html,
+    body,
+    #root {
+      position: static;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      max-height: 100%;
+      overflow: hidden;
+      background: var(--color-surface);
+    }
   }
 
   /* Evita zoom automático do iOS no autofill (fonte < 16px). */
@@ -133,9 +142,11 @@
   }
 
   @supports (-webkit-touch-callout: none) {
-    body,
-    #root {
-      min-height: -webkit-fill-available;
+    @media (min-width: 1024px) {
+      body,
+      #root {
+        min-height: -webkit-fill-available;
+      }
     }
   }
 
@@ -178,6 +189,11 @@
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: var(--color-mist) transparent;
+  }
+
+  .mobile-topbar,
+  .mobile-tabbar {
+    background-color: var(--color-surface);
   }
 
   .pt-safe {
@@ -273,5 +289,30 @@
     border-color: color-mix(in srgb, #fb7185 30%, transparent);
     background: color-mix(in srgb, #fb7185 12%, transparent);
     color: #fecdd3;
+  }
+}
+
+@media (max-width: 1023px) {
+  .phone-frame {
+    height: 100%;
+    max-height: 100%;
+    background: var(--color-surface);
+  }
+
+  .mobile-topbar {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+    background: var(--color-surface);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .mobile-tabbar {
+    position: relative;
+    bottom: auto;
+    margin: 0;
+    padding-bottom: 0;
+    background: var(--color-surface);
+    box-shadow: none;
   }
 }

@@ -1,6 +1,6 @@
-# Dashboard Financeiro
+# Prisma
 
-PWA/SPA financeiro com identidade visual em tons de preto, cinza e azul.
+PWA/SPA financeira com identidade visual em tons de preto, cinza e azul.
 
 ## Stack
 
@@ -10,6 +10,7 @@ PWA/SPA financeiro com identidade visual em tons de preto, cinza e azul.
 - Framer Motion
 - React Router
 - vite-plugin-pwa
+- Supabase
 
 ## Desenvolvimento
 
@@ -28,5 +29,5 @@ npm run preview
 ## Estrutura inicial
 
 - Menu lateral expansível (ícones quando retraído)
-- Header com busca de menus (atalho `Ctrl/Cmd + K`)
-- Rotas: Início (`/`) e Financeiro (`/financeiro`)
+- Header com busca e avatar
+- Rotas financeiras, patrimônio e planejamento

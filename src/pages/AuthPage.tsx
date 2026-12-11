@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
 import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
+import { BrandMark } from '../components/brand/BrandMark'
+import { APP_DESCRIPTION } from '../config/brand'
 import { useAuth } from '../context/AuthContext'
 
 export function AuthPage() {
@@ -50,14 +52,12 @@ export function AuthPage() {
         animate={{ opacity: 1, y: 0 }}
         className="relative w-full max-w-md rounded-3xl border border-line-soft bg-surface/90 p-6 shadow-2xl shadow-void/40 backdrop-blur-xl sm:p-8"
       >
-        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-sky">
-          Dashboard Financeiro
-        </p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-snow">
+        <BrandMark size="lg" showWordmark stacked className="mb-6" />
+        <h1 className="font-display text-3xl font-bold text-snow">
           {mode === 'login' ? 'Entrar' : 'Criar conta'}
         </h1>
         <p className="mt-2 text-sm text-fog">
-          Autenticação via Supabase — seus dados ficam isolados por usuário (RLS).
+          {APP_DESCRIPTION}. Seus dados ficam isolados por usuário.
         </p>
 
         {!configured && (

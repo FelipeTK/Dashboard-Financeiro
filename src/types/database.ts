@@ -9,6 +9,13 @@ export type Json =
 export type AccountType = 'checking' | 'savings' | 'cash' | 'investment'
 export type MoneyFlow = 'income' | 'expense'
 export type TransactionStatus = 'cleared' | 'pending'
+export type RecurrenceFrequency =
+  | 'weekly'
+  | 'monthly'
+  | 'bimonthly'
+  | 'quarterly'
+  | 'semiannual'
+  | 'yearly'
 export type CardBrand = 'Visa' | 'Mastercard' | 'Elo' | 'Amex' | 'Hipercard' | 'Other'
 export type InvoiceStatus = 'open' | 'closed' | 'paid'
 
@@ -160,6 +167,12 @@ export type Database = {
           status: TransactionStatus
           occurred_on: string
           notes: string | null
+          is_ignored: boolean
+          is_fixed: boolean
+          recurrence_group_id: string | null
+          recurrence_index: number | null
+          recurrence_count: number | null
+          recurrence_frequency: RecurrenceFrequency | null
           created_at: string
           updated_at: string
         }
@@ -174,6 +187,12 @@ export type Database = {
           status?: TransactionStatus
           occurred_on?: string
           notes?: string | null
+          is_ignored?: boolean
+          is_fixed?: boolean
+          recurrence_group_id?: string | null
+          recurrence_index?: number | null
+          recurrence_count?: number | null
+          recurrence_frequency?: RecurrenceFrequency | null
         }
         Update: {
           account_id?: string
@@ -184,6 +203,12 @@ export type Database = {
           status?: TransactionStatus
           occurred_on?: string
           notes?: string | null
+          is_ignored?: boolean
+          is_fixed?: boolean
+          recurrence_group_id?: string | null
+          recurrence_index?: number | null
+          recurrence_count?: number | null
+          recurrence_frequency?: RecurrenceFrequency | null
         }
         Relationships: []
       }

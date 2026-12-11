@@ -4,8 +4,11 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { PageHeader } from '../../components/financeiro/PageHeader'
 import { ProgressBar } from '../../components/financeiro/ProgressBar'
 import { StateBlock } from '../../components/financeiro/StateBlock'
+import { useFinancePeriod } from '../../context/FinancePeriodContext'
 import { useAsyncData } from '../../hooks/useAsyncData'
-import { formatCurrency, formatDate, monthStart } from '../../lib/format'
+import { MoneyInput } from '../../components/ui/MoneyInput'
+import { formatCurrency, formatDate } from '../../lib/format'
+import { formatPeriodLabel, periodMonthStart } from '../../lib/period'
 import {
   createGoal,
   listBudgets,
@@ -16,35 +19,31 @@ import {
   upsertBudget,
 } from '../../services/financeApi'
 
-async function loadPlanning() {
-  const [budgets, goals, categories, transactions] = await Promise.all([
-    listBudgets(),
-    listGoals(),
-    listCategories(),
-    listTransactions(),
-  ])
-  return { budgets, goals, categories, transactions }
-}
-
 export function PlanejamentoPage() {
-  const { data, error, loading, reload } = useAsyncData(loadPlanning, [])
+  const { period } = useFinancePeriod()
+  const { data, error, loading, reload } = useAsyncData(async () => {
+    const [budgets, goals, categories, transactions] = await Promise.all([
+      listBudgets(period),
+      listGoals(),
+      listCategories(),
+      listTransactions(period),
+    ])
+    return { budgets, goals, categories, transactions }
+  }, [period.year, period.month])
   const [savingGoal, setSavingGoal] = useState(false)
   const [goalForm, setGoalForm] = useState({
     name: '',
-    target_amount: '',
-    current_amount: '0',
+    target_amount: 0,
+    current_amount: 0,
     deadline: '',
   })
   const [budgetForm, setBudgetForm] = useState({
     category_id: '',
-    amount_limit: '',
+    amount_limit: 0,
   })
   const [formError, setFormError] = useState<string | null>(null)
 
-  const monthBudgets = useMemo(() => {
-    const currentMonth = monthStart()
-    return (data?.budgets ?? []).filter((budget) => budget.month.startsWith(currentMonth.slice(0, 7)))
-  }, [data])
+  const monthBudgets = useMemo(() => data?.budgets ?? [], [data])
 
   const expenseCategories = (data?.categories ?? []).filter((item) => item.type === 'expense')
 
@@ -55,11 +54,11 @@ export function PlanejamentoPage() {
     try {
       await createGoal({
         name: goalForm.name.trim(),
-        target_amount: Number(goalForm.target_amount),
-        current_amount: Number(goalForm.current_amount || 0),
+        target_amount: goalForm.target_amount,
+        current_amount: goalForm.current_amount,
         deadline: goalForm.deadline || null,
       })
-      setGoalForm({ name: '', target_amount: '', current_amount: '0', deadline: '' })
+      setGoalForm({ name: '', target_amount: 0, current_amount: 0, deadline: '' })
       await reload()
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Erro ao salvar meta')
@@ -74,9 +73,10 @@ export function PlanejamentoPage() {
     try {
       await upsertBudget({
         category_id: budgetForm.category_id,
-        amount_limit: Number(budgetForm.amount_limit),
+        amount_limit: budgetForm.amount_limit,
+        month: periodMonthStart(period),
       })
-      setBudgetForm({ category_id: '', amount_limit: '' })
+      setBudgetForm({ category_id: '', amount_limit: 0 })
       await reload()
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Erro ao salvar orçamento')
@@ -87,7 +87,7 @@ export function PlanejamentoPage() {
     <section>
       <PageHeader
         title="Planejamento"
-        description="Orçamentos por categoria e metas financeiras dinâmicas com dados do Supabase."
+        description={`Orçamentos de ${formatPeriodLabel(period)} e metas financeiras com dados do Supabase.`}
       />
 
       <StateBlock loading={loading} error={error} />
@@ -117,17 +117,11 @@ export function PlanejamentoPage() {
                   </option>
                 ))}
               </select>
-              <input
+              <MoneyInput
                 required
-                type="number"
-                min="0"
-                step="0.01"
                 value={budgetForm.amount_limit}
-                onChange={(event) =>
-                  setBudgetForm((prev) => ({ ...prev, amount_limit: event.target.value }))
-                }
+                onChange={(value) => setBudgetForm((prev) => ({ ...prev, amount_limit: value }))}
                 placeholder="Limite"
-                className="h-10 rounded-xl border border-line-soft bg-panel px-3 text-sm text-snow outline-none"
               />
               <button
                 type="submit"
@@ -205,28 +199,16 @@ export function PlanejamentoPage() {
                 placeholder="Nome da meta"
                 className="h-10 rounded-xl border border-line-soft bg-panel px-3 text-sm text-snow outline-none sm:col-span-2"
               />
-              <input
+              <MoneyInput
                 required
-                type="number"
-                min="0.01"
-                step="0.01"
                 value={goalForm.target_amount}
-                onChange={(event) =>
-                  setGoalForm((prev) => ({ ...prev, target_amount: event.target.value }))
-                }
+                onChange={(value) => setGoalForm((prev) => ({ ...prev, target_amount: value }))}
                 placeholder="Valor alvo"
-                className="h-10 rounded-xl border border-line-soft bg-panel px-3 text-sm text-snow outline-none"
               />
-              <input
-                type="number"
-                min="0"
-                step="0.01"
+              <MoneyInput
                 value={goalForm.current_amount}
-                onChange={(event) =>
-                  setGoalForm((prev) => ({ ...prev, current_amount: event.target.value }))
-                }
+                onChange={(value) => setGoalForm((prev) => ({ ...prev, current_amount: value }))}
                 placeholder="Valor atual"
-                className="h-10 rounded-xl border border-line-soft bg-panel px-3 text-sm text-snow outline-none"
               />
               <input
                 type="date"

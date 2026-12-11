@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, PanelLeftClose, PanelLeftOpen, Settings, X } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
+import { APP_NAME } from '../../config/brand'
+import { BrandMark } from '../brand/BrandMark'
 import { NAV_ITEMS } from '../../config/navigation'
 import { useSidebar } from '../../context/SidebarContext'
 import { SidebarNavItem } from './SidebarNavItem'
@@ -25,11 +27,8 @@ export function Sidebar({ variant = 'desktop' }: SidebarProps) {
 
       <div className="relative flex h-16 items-center justify-between px-4">
         <div className="flex min-w-0 items-center gap-3">
-          <motion.div
-            layout
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky/30 to-navy glow-sky"
-          >
-            <span className="font-display text-sm font-bold tracking-tight text-baby">DF</span>
+          <motion.div layout className="shrink-0">
+            <BrandMark size="md" />
           </motion.div>
 
           <AnimatePresence initial={false}>
@@ -43,10 +42,10 @@ export function Sidebar({ variant = 'desktop' }: SidebarProps) {
                 className="min-w-0"
               >
                 <p className="truncate font-display text-sm font-bold tracking-wide text-snow">
-                  Dashboard
+                  {APP_NAME}
                 </p>
                 <p className="truncate text-[11px] font-medium uppercase tracking-[0.18em] text-fog">
-                  Financeiro
+                  Finanças
                 </p>
               </motion.div>
             )}

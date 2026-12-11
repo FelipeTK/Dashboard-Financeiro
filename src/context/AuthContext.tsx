@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
+import { setAppCurrency } from '../lib/currencyStore'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import type { Tables } from '../types/database'
 
@@ -54,6 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     const data = await fetchProfile(session.user.id)
     setProfile(data)
+    if (data?.currency) setAppCurrency(data.currency)
   }, [session?.user?.id])
 
   useEffect(() => {
@@ -70,7 +72,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (data.session?.user) {
         try {
           const profileData = await fetchProfile(data.session.user.id)
-          if (mounted) setProfile(profileData)
+          if (mounted) {
+            setProfile(profileData)
+            if (profileData?.currency) setAppCurrency(profileData.currency)
+          }
         } catch {
           if (mounted) setProfile(null)
         }
@@ -90,7 +95,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       void fetchProfile(nextSession.user.id)
         .then((profileData) => {
-          if (mounted) setProfile(profileData)
+          if (mounted) {
+            setProfile(profileData)
+            if (profileData?.currency) setAppCurrency(profileData.currency)
+          }
         })
         .catch(() => {
           if (mounted) setProfile(null)

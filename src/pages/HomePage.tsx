@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
+import { APP_NAME } from '../config/brand'
 import { useAuth } from '../context/AuthContext'
 
 export function HomePage() {
   const { profile, user } = useAuth()
-  const displayName = profile?.full_name || user?.email?.split('@')[0] || 'usuário'
+  const rawName = profile?.full_name || user?.email?.split('@')[0] || 'usuário'
+  const displayName = rawName.trim().split(/\s+/)[0] || 'usuário'
 
   return (
     <section className="flex min-h-[calc(100dvh-8rem)] flex-col items-center justify-center text-center">
@@ -19,18 +21,18 @@ export function HomePage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="relative mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-sky"
+          className="relative mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-sky"
         >
-          Bem-vindo de volta
+          {APP_NAME}
         </motion.p>
 
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.5 }}
-          className="relative font-display text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl"
+          className="relative font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl md:text-6xl"
         >
-          <span className="text-gradient">Bem Vindo {displayName}!</span>
+          <span className="text-gradient">Bem-vindo, {displayName}</span>
         </motion.h1>
 
         <motion.p

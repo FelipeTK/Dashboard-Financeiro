@@ -1,5 +1,5 @@
 {
-  "name": "dashboard-financeiro",
+  "name": "prisma",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -14,6 +14,7 @@
     "@supabase/supabase-js": "^2.119.1",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.75.0",
+    "pdfjs-dist": "^4.10.38",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.6"

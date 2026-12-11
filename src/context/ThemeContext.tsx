@@ -22,6 +22,12 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 function applyTheme(theme: ThemeMode) {
   document.documentElement.dataset.theme = theme
   document.documentElement.style.colorScheme = theme
+  const themeColor = theme === 'light' ? '#eef3fa' : '#05070d'
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', themeColor)
+  const statusBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
+  // black-translucent deixa o conteúdo sob a Dynamic Island; safe-area no AppShell compensa.
+  if (statusBar) statusBar.setAttribute('content', 'black-translucent')
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

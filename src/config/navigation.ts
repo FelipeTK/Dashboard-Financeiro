@@ -56,11 +56,11 @@ export const NAV_ITEMS: NavItem[] = [
     keywords: ['financeiro', 'finanças', 'caixa', 'dinheiro', 'contas', 'mobills'],
     children: [
       {
-        id: 'financeiro-dashboard',
-        label: 'Dashboard',
-        path: '/financeiro/dashboard',
+        id: 'financeiro-visao-geral',
+        label: 'Visão geral',
+        path: '/financeiro/visao-geral',
         icon: LayoutDashboard,
-        keywords: ['dashboard', 'resumo', 'saldo', 'visão geral', 'painel'],
+        keywords: ['dashboard', 'resumo', 'saldo', 'visão geral', 'painel', 'gráficos'],
       },
       {
         id: 'financeiro-contas',

@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import { LoadingState } from '../ui/LoadingState'
 
 export function RequireAuth() {
   const { user, loading, configured } = useAuth()
@@ -10,11 +11,7 @@ export function RequireAuth() {
   }
 
   if (loading) {
-    return (
-      <div className="flex min-h-dvh items-center justify-center bg-ink text-fog">
-        Carregando sessão...
-      </div>
-    )
+    return <LoadingState variant="screen" label="Entrando no Prisma" />
   }
 
   if (!user) {

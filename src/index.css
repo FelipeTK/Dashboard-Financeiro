@@ -58,6 +58,8 @@
 
   html {
     color-scheme: light;
+    height: 100%;
+    background: var(--color-ink);
   }
 
   html[data-theme='dark'] {
@@ -101,6 +103,14 @@
 
   #root {
     min-height: 100dvh;
+    background: var(--color-ink);
+  }
+
+  @supports (-webkit-touch-callout: none) {
+    body,
+    #root {
+      min-height: -webkit-fill-available;
+    }
   }
 
   ::selection {
@@ -142,5 +152,100 @@
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: var(--color-mist) transparent;
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pl-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+
+  .pr-safe {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .px-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .safe-shell {
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  @supports (-webkit-touch-callout: none) {
+    .safe-shell {
+      min-height: -webkit-fill-available;
+    }
+  }
+
+  .money-income {
+    color: #047857;
+  }
+
+  .money-expense {
+    color: #be123c;
+  }
+
+  .badge-pending {
+    background: color-mix(in srgb, #d97706 18%, transparent);
+    color: #92400e;
+  }
+
+  .badge-settled {
+    background: color-mix(in srgb, #059669 18%, transparent);
+    color: #065f46;
+  }
+
+  .summary-income {
+    border-color: color-mix(in srgb, #047857 28%, transparent);
+    background: color-mix(in srgb, #059669 12%, transparent);
+    color: #065f46;
+  }
+
+  .summary-expense {
+    border-color: color-mix(in srgb, #be123c 28%, transparent);
+    background: color-mix(in srgb, #e11d48 12%, transparent);
+    color: #9f1239;
+  }
+
+  html[data-theme='dark'] .money-income {
+    color: #6ee7b7;
+  }
+
+  html[data-theme='dark'] .money-expense {
+    color: #fda4af;
+  }
+
+  html[data-theme='dark'] .badge-pending {
+    background: color-mix(in srgb, #fbbf24 18%, transparent);
+    color: #fcd34d;
+  }
+
+  html[data-theme='dark'] .badge-settled {
+    background: color-mix(in srgb, #34d399 18%, transparent);
+    color: #6ee7b7;
+  }
+
+  html[data-theme='dark'] .summary-income {
+    border-color: color-mix(in srgb, #34d399 30%, transparent);
+    background: color-mix(in srgb, #34d399 12%, transparent);
+    color: #a7f3d0;
+  }
+
+  html[data-theme='dark'] .summary-expense {
+    border-color: color-mix(in srgb, #fb7185 30%, transparent);
+    background: color-mix(in srgb, #fb7185 12%, transparent);
+    color: #fecdd3;
   }
 }

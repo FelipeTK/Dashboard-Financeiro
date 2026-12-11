@@ -8,6 +8,8 @@ import { ThemeProvider } from './context/ThemeContext'
 import { AppSettingsPage } from './pages/AppSettingsPage'
 import { AuthPage } from './pages/AuthPage'
 import { DecimoTerceiroPage } from './pages/calculadora/DecimoTerceiroPage'
+import { PrivacyPage } from './pages/legal/PrivacyPage'
+import { TermsPage } from './pages/legal/TermsPage'
 import { CalendarioPage } from './pages/financeiro/CalendarioPage'
 import { CartoesPage } from './pages/financeiro/CartoesPage'
 import { CategoriasPage } from './pages/financeiro/CategoriasPage'
@@ -31,6 +33,8 @@ export default function App() {
           <SidebarProvider>
             <Routes>
               <Route path="/auth" element={<AuthPage />} />
+              <Route path="/termos" element={<TermsPage />} />
+              <Route path="/privacidade" element={<PrivacyPage />} />
 
               <Route element={<RequireAuth />}>
                 <Route element={<AppShell />}>
@@ -38,8 +42,9 @@ export default function App() {
                   <Route path="configuracoes" element={<AppSettingsPage />} />
 
                   <Route path="financeiro" element={<FinanceLayout />}>
-                    <Route index element={<Navigate to="dashboard" replace />} />
-                    <Route path="dashboard" element={<FinanceiroDashboardPage />} />
+                    <Route index element={<Navigate to="visao-geral" replace />} />
+                    <Route path="visao-geral" element={<FinanceiroDashboardPage />} />
+                    <Route path="dashboard" element={<Navigate to="/financeiro/visao-geral" replace />} />
                     <Route path="contas" element={<ContasPage />} />
                     <Route path="categorias" element={<CategoriasPage />} />
                     <Route path="transacoes" element={<TransacoesPage />} />

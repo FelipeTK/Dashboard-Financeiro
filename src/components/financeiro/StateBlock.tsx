@@ -1,3 +1,5 @@
+import { LoadingState } from '../ui/LoadingState'
+
 type StateBlockProps = {
   loading?: boolean
   error?: string | null
@@ -14,11 +16,7 @@ export function StateBlock({
   emptyDescription = 'Comece cadastrando seus primeiros dados financeiros.',
 }: StateBlockProps) {
   if (loading) {
-    return (
-      <div className="rounded-2xl border border-line-soft bg-elevated/40 px-4 py-10 text-center text-sm text-fog">
-        Carregando dados do Supabase...
-      </div>
-    )
+    return <LoadingState label="Carregando" />
   }
 
   if (error) {

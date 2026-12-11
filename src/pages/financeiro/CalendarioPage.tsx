@@ -14,6 +14,7 @@ import {
   listTransactions,
   type Transaction,
 } from '../../services/financeApi'
+import type { MoneyFlow } from '../../types/database'
 
 const WEEKDAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
 
@@ -23,16 +24,17 @@ type DayItem = {
   amount: number
   category: string
   source: string
+  type: MoneyFlow
 }
 
 type DayBucket = {
-  total: number
+  incomeTotal: number
+  expenseTotal: number
   items: DayItem[]
 }
 
 function buildMonthCells(year: number, month: number) {
   const daysInMonth = new Date(year, month, 0).getDate()
-  // getDay(): 0=Dom ... 6=Sáb → deslocar para semana começando na segunda
   const firstWeekday = (new Date(year, month - 1, 1).getDay() + 6) % 7
   const cells: Array<{ day: number | null; date: string | null }> = []
 
@@ -92,14 +94,16 @@ export function CalendarioPage() {
     const accounts = data?.accounts ?? []
 
     const push = (date: string, item: DayItem) => {
-      const current = map.get(date) ?? { total: 0, items: [] }
-      current.total += item.amount
+      const current = map.get(date) ?? { incomeTotal: 0, expenseTotal: 0, items: [] }
+      if (item.type === 'income') current.incomeTotal += item.amount
+      else current.expenseTotal += item.amount
       current.items.push(item)
       map.set(date, current)
     }
 
     for (const tx of (data?.transactions ?? []) as Transaction[]) {
-      if (tx.type !== 'expense') continue
+      if (tx.type !== 'income' && tx.type !== 'expense') continue
+      if ('is_ignored' in tx && tx.is_ignored) continue
       const category = categories.find((item) => item.id === tx.category_id)?.name ?? 'Sem categoria'
       const account = accounts.find((item) => item.id === tx.account_id)?.name ?? 'Conta'
       push(tx.occurred_on, {
@@ -108,6 +112,7 @@ export function CalendarioPage() {
         amount: Number(tx.amount),
         category,
         source: account,
+        type: tx.type,
       })
     }
 
@@ -120,20 +125,28 @@ export function CalendarioPage() {
         amount: Number(purchase.amount),
         category,
         source: 'Cartão de crédito',
+        type: 'expense',
       })
     }
 
     for (const bucket of map.values()) {
-      bucket.items.sort((a, b) => b.amount - a.amount)
+      bucket.items.sort((a, b) => {
+        if (a.type !== b.type) return a.type === 'income' ? -1 : 1
+        return b.amount - a.amount
+      })
     }
 
     return map
   }, [data])
 
-  const monthExpenseTotal = useMemo(() => {
-    let total = 0
-    for (const bucket of byDay.values()) total += bucket.total
-    return total
+  const monthTotals = useMemo(() => {
+    let income = 0
+    let expense = 0
+    for (const bucket of byDay.values()) {
+      income += bucket.incomeTotal
+      expense += bucket.expenseTotal
+    }
+    return { income, expense }
   }, [byDay])
 
   const todayKey = useMemo(() => {
@@ -142,20 +155,30 @@ export function CalendarioPage() {
   }, [])
 
   return (
-    <section className="pb-16 sm:pb-20">
+    <section>
       <PageHeader
         title="Calendário"
-        description={`Gastos diários de ${formatPeriodLabel(period)}. Passe o mouse no dia para ver o detalhe.`}
+        description={`Receitas e despesas de ${formatPeriodLabel(period)}. Passe o mouse no dia para ver o detalhe.`}
       />
 
       <StateBlock loading={loading} error={error} />
 
       {!loading && !error && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4 pb-4">
-          <div className="flex flex-wrap items-end justify-between gap-2 rounded-2xl border border-line-soft bg-elevated/40 px-4 py-3">
-            <div>
-              <p className="text-xs uppercase tracking-wide text-fog">Total de gastos no mês</p>
-              <p className="text-xl font-semibold text-snow">{formatCurrency(monthExpenseTotal)}</p>
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-line-soft bg-elevated/40 px-4 py-3">
+            <div className="flex flex-wrap gap-6">
+              <div>
+                <p className="text-xs uppercase tracking-wide text-fog">Receitas no mês</p>
+                <p className="money-income text-xl font-semibold">
+                  {formatCurrency(monthTotals.income)}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wide text-fog">Despesas no mês</p>
+                <p className="money-expense text-xl font-semibold">
+                  {formatCurrency(monthTotals.expense)}
+                </p>
+              </div>
             </div>
             <p className="text-xs text-fog">
               {byDay.size} dia{byDay.size === 1 ? '' : 's'} com lançamentos
@@ -186,12 +209,22 @@ export function CalendarioPage() {
                 }
 
                 const bucket = byDay.get(cell.date)
-                const hasExpenses = Boolean(bucket && bucket.total > 0)
+                const hasIncome = Boolean(bucket && bucket.incomeTotal > 0)
+                const hasExpense = Boolean(bucket && bucket.expenseTotal > 0)
+                const hasItems = hasIncome || hasExpense
                 const isToday = cell.date === todayKey
                 const isHovered = hoveredDate === cell.date
                 const row = Math.floor(index / 7)
                 const totalRows = cells.length / 7
                 const flipUp = row >= totalRows - 2
+
+                const cellTone = hasIncome && hasExpense
+                  ? 'border-line bg-elevated'
+                  : hasIncome
+                    ? 'summary-income'
+                    : hasExpense
+                      ? 'summary-expense'
+                      : 'border-line-soft bg-panel'
 
                 return (
                   <div
@@ -203,43 +236,50 @@ export function CalendarioPage() {
                     }
                   >
                     <div
-                      className={`flex min-h-[5.5rem] flex-col rounded-xl border px-2 py-2 transition ${
-                        hasExpenses
-                          ? 'border-rose-400/25 bg-rose-500/10'
-                          : 'border-line-soft bg-panel/50'
-                      } ${isToday ? 'ring-1 ring-sky/40' : ''} ${
-                        isHovered ? 'border-sky/40 bg-sky/10' : ''
-                      }`}
+                      className={`flex min-h-[5.5rem] flex-col rounded-xl border px-2 py-2 transition ${cellTone} ${
+                        isToday ? 'ring-2 ring-sky/55' : ''
+                      } ${isHovered ? 'ring-2 ring-sky/45' : ''}`}
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          className={`text-xs font-semibold ${
-                            isToday ? 'text-baby' : 'text-cloud'
+                          className={`text-xs font-bold ${
+                            isToday ? 'text-sky' : 'text-snow'
                           }`}
                         >
                           {cell.day}
                         </span>
-                        {hasExpenses && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-rose-300/80" />
-                        )}
+                        <span className="flex items-center gap-1">
+                          {hasIncome ? (
+                            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                          ) : null}
+                          {hasExpense ? (
+                            <span className="h-2 w-2 rounded-full bg-rose-500" />
+                          ) : null}
+                        </span>
                       </div>
 
-                      {hasExpenses ? (
-                        <div className="mt-auto pt-2">
-                          <p className="text-[11px] font-semibold leading-tight text-rose-200">
-                            {compactCurrency(bucket!.total)}
-                          </p>
-                          <p className="mt-0.5 text-[10px] text-fog">
-                            {bucket!.items.length} gasto
-                            {bucket!.items.length === 1 ? '' : 's'}
+                      {hasItems ? (
+                        <div className="mt-auto space-y-0.5 pt-2">
+                          {hasIncome ? (
+                            <p className="money-income text-[11px] font-bold leading-tight">
+                              +{compactCurrency(bucket!.incomeTotal)}
+                            </p>
+                          ) : null}
+                          {hasExpense ? (
+                            <p className="money-expense text-[11px] font-bold leading-tight">
+                              -{compactCurrency(bucket!.expenseTotal)}
+                            </p>
+                          ) : null}
+                          <p className="text-[10px] font-medium text-cloud">
+                            {bucket!.items.length} lanç.
                           </p>
                         </div>
                       ) : (
-                        <p className="mt-auto pt-2 text-[10px] text-fog/70">—</p>
+                        <p className="mt-auto pt-2 text-[10px] text-fog">—</p>
                       )}
                     </div>
 
-                    {isHovered && hasExpenses && (
+                    {isHovered && hasItems ? (
                       <div
                         className={`pointer-events-none absolute left-1/2 z-40 w-64 -translate-x-1/2 ${
                           flipUp
@@ -247,25 +287,39 @@ export function CalendarioPage() {
                             : 'top-[calc(100%-0.35rem)] pt-2'
                         }`}
                       >
-                        <div className="rounded-2xl border border-line-soft bg-elevated p-3 shadow-xl shadow-black/30">
+                        <div className="rounded-2xl border border-line bg-surface p-3 shadow-xl shadow-black/30">
                           <div className="mb-2 flex items-center justify-between gap-2">
-                            <p className="text-xs font-medium text-cloud">Dia {cell.day}</p>
-                            <p className="text-xs font-semibold text-rose-200">
-                              {formatCurrency(bucket!.total)}
-                            </p>
+                            <p className="text-xs font-semibold text-snow">Dia {cell.day}</p>
+                            <div className="text-right text-[11px]">
+                              {hasIncome ? (
+                                <p className="money-income font-bold">
+                                  +{formatCurrency(bucket!.incomeTotal)}
+                                </p>
+                              ) : null}
+                              {hasExpense ? (
+                                <p className="money-expense font-bold">
+                                  -{formatCurrency(bucket!.expenseTotal)}
+                                </p>
+                              ) : null}
+                            </div>
                           </div>
                           <ul className="max-h-48 space-y-2 overflow-y-auto">
                             {bucket!.items.map((item) => (
                               <li key={item.id} className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
-                                  <p className="truncate text-xs font-medium text-snow">
+                                  <p className="truncate text-xs font-semibold text-snow">
                                     {item.description}
                                   </p>
-                                  <p className="truncate text-[10px] text-fog">
+                                  <p className="truncate text-[10px] text-cloud">
                                     {item.category} · {item.source}
                                   </p>
                                 </div>
-                                <p className="shrink-0 text-xs font-medium text-rose-200">
+                                <p
+                                  className={`shrink-0 text-xs font-bold ${
+                                    item.type === 'income' ? 'money-income' : 'money-expense'
+                                  }`}
+                                >
+                                  {item.type === 'income' ? '+' : '-'}
                                   {formatCurrency(item.amount)}
                                 </p>
                               </li>
@@ -273,7 +327,7 @@ export function CalendarioPage() {
                           </ul>
                         </div>
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 )
               })}

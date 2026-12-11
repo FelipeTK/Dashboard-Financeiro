@@ -21,12 +21,14 @@ export default defineConfig({
         name: 'Prisma',
         short_name: 'Prisma',
         description: 'Prisma — plataforma financeira moderna e intuitiva',
-        theme_color: '#05070d',
-        background_color: '#05070d',
+        theme_color: '#eef3fa',
+        background_color: '#eef3fa',
         display: 'standalone',
+        display_override: ['standalone', 'fullscreen'],
         orientation: 'portrait-primary',
         start_url: '/',
         lang: 'pt-BR',
+        categories: ['finance'],
         icons: [
           {
             src: 'icons/icon-192.png',

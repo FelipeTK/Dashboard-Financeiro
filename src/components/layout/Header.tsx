@@ -28,7 +28,7 @@ export function Header() {
 
   return (
     <>
-      <header className="relative z-30 flex h-16 items-center justify-between gap-4 border-b border-line-soft bg-surface/70 px-4 backdrop-blur-xl sm:px-6">
+      <header className="relative z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line-soft bg-surface/70 px-4 backdrop-blur-xl sm:px-6">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-sky/30 to-transparent" />
 
         <div className="flex min-w-0 items-center gap-3">

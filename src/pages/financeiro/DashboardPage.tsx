@@ -1,13 +1,16 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Landmark, PiggyBank } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { CategoryBreakdownChart } from '../../components/financeiro/CategoryBreakdownChart'
 import { MetricCard } from '../../components/financeiro/MetricCard'
+import { MonthlyBalanceChart } from '../../components/financeiro/MonthlyBalanceChart'
 import { PageHeader } from '../../components/financeiro/PageHeader'
+import { SpendingFrequencyChart } from '../../components/financeiro/SpendingFrequencyChart'
 import { StateBlock } from '../../components/financeiro/StateBlock'
 import { useFinancePeriod } from '../../context/FinancePeriodContext'
 import { useAsyncData } from '../../hooks/useAsyncData'
 import { formatCurrency, formatDate } from '../../lib/format'
-import { formatPeriodLabel, previousPeriod } from '../../lib/period'
+import { formatPeriodLabel } from '../../lib/period'
 import { getDashboardSnapshot } from '../../services/financeApi'
 
 export function FinanceiroDashboardPage() {
@@ -20,13 +23,12 @@ export function FinanceiroDashboardPage() {
   const recent = (data?.transactions ?? []).slice(0, 5)
   const categoryMap = new Map((data?.categories ?? []).map((item) => [item.id, item]))
   const accountMap = new Map((data?.accounts ?? []).map((item) => [item.id, item]))
-  const prevLabel = formatPeriodLabel(previousPeriod(period))
 
   return (
     <section>
       <PageHeader
-        title="Dashboard"
-        description={`Resumo de ${formatPeriodLabel(period)}: entradas, saídas, saldo anterior e restante do mês.`}
+        title="Visão geral"
+        description={`Resumo de ${formatPeriodLabel(period)}: entradas, saídas, categorias e balanço.`}
       />
 
       <StateBlock loading={loading} error={error} />
@@ -37,7 +39,6 @@ export function FinanceiroDashboardPage() {
             <MetricCard
               label="Saldo mês anterior"
               value={formatCurrency(data.totals.previousBalance)}
-              hint={`Carry de ${prevLabel}`}
               icon={Landmark}
               tone="accent"
               delay={0.05}
@@ -45,7 +46,6 @@ export function FinanceiroDashboardPage() {
             <MetricCard
               label="Entradas"
               value={formatCurrency(data.totals.income)}
-              hint={`No mês de ${formatPeriodLabel(period)}`}
               icon={ArrowUpRight}
               tone="positive"
               delay={0.1}
@@ -53,7 +53,6 @@ export function FinanceiroDashboardPage() {
             <MetricCard
               label="Saídas"
               value={formatCurrency(data.totals.expense)}
-              hint={`No mês de ${formatPeriodLabel(period)}`}
               icon={ArrowDownRight}
               tone="negative"
               delay={0.15}
@@ -61,7 +60,6 @@ export function FinanceiroDashboardPage() {
             <MetricCard
               label="Restante do mês"
               value={formatCurrency(data.totals.leftover)}
-              hint="Saldo anterior + entradas − saídas"
               icon={PiggyBank}
               tone="neutral"
               delay={0.2}
@@ -76,6 +74,18 @@ export function FinanceiroDashboardPage() {
             (saldo anterior + entradas)
           </p>
 
+          <div className="mt-6 grid gap-4 xl:grid-cols-2">
+            <CategoryBreakdownChart
+              income={data.charts.categoryIncome}
+              expense={data.charts.categoryExpense}
+            />
+            <SpendingFrequencyChart period={period} />
+          </div>
+
+          <div className="mt-4">
+            <MonthlyBalanceChart items={data.charts.monthlyBalance} />
+          </div>
+
           <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -84,6 +94,12 @@ export function FinanceiroDashboardPage() {
             >
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-display text-lg font-semibold text-snow">Últimas transações</h2>
+                <Link
+                  to="/financeiro/transacoes"
+                  className="text-xs font-medium text-sky hover:text-baby"
+                >
+                  Ver todas
+                </Link>
               </div>
 
               {recent.length === 0 ? (

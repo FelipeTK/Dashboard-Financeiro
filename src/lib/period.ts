@@ -41,7 +41,7 @@ export function currentPeriod(date = new Date()): FinancePeriod {
 }
 
 export function formatPeriodLabel(period: FinancePeriod) {
-  return `${MONTH_LABELS[period.month - 1]} - ${period.year}`
+  return `${MONTH_LABELS[period.month - 1]} ${period.year}`
 }
 
 export function periodMonthKey(period: FinancePeriod) {
@@ -64,6 +64,21 @@ export function previousPeriod(period: FinancePeriod): FinancePeriod {
     return { year: period.year - 1, month: 12 }
   }
   return { year: period.year, month: period.month - 1 }
+}
+
+export function shiftPeriod(period: FinancePeriod, deltaMonths: number): FinancePeriod {
+  const base = period.year * 12 + (period.month - 1) + deltaMonths
+  const year = Math.floor(base / 12)
+  const month = (base % 12) + 1
+  return { year, month }
+}
+
+/** Inclui o período atual e os N-1 anteriores (ordem cronológica). */
+export function trailingPeriods(period: FinancePeriod, count: number): FinancePeriod[] {
+  const size = Math.max(1, count)
+  return Array.from({ length: size }, (_, index) =>
+    shiftPeriod(period, index - (size - 1)),
+  )
 }
 
 export function isSamePeriod(a: FinancePeriod, b: FinancePeriod) {

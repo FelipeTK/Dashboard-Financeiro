@@ -8,15 +8,17 @@ export function HomePage() {
   const displayName = rawName.trim().split(/\s+/)[0] || 'usuário'
 
   return (
-    <section className="flex min-h-[calc(100dvh-8rem)] flex-col items-center justify-center text-center">
+    <section className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden py-10 text-center">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky/10 blur-3xl" />
+      </div>
+
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-        className="relative"
+        className="relative max-w-full px-2"
       >
-        <div className="absolute -inset-16 rounded-full bg-sky/10 blur-3xl" />
-
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -32,7 +34,7 @@ export function HomePage() {
           transition={{ delay: 0.18, duration: 0.5 }}
           className="relative font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl md:text-6xl"
         >
-          <span className="text-gradient">Bem-vindo, {displayName}</span>
+          <span className="text-gradient">Bem-vindo(a), {displayName}</span>
         </motion.h1>
 
         <motion.p

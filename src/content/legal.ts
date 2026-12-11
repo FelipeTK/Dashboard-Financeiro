@@ -1,4 +1,4 @@
-import { APP_NAME } from '../config/brand'
+import { APP_NAME, COMPANY_LEGAL_NAME } from '../config/brand'
 
 export type LegalSection = {
   title: string
@@ -64,7 +64,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
     {
       title: 'Contato',
       paragraphs: [
-        'Dúvidas sobre estes Termos podem ser enviadas pelos canais de suporte indicados na plataforma.',
+        `Estes Termos são disponibilizados pela ${COMPANY_LEGAL_NAME}. Dúvidas podem ser enviadas pelos canais de suporte indicados na plataforma.`,
       ],
     },
   ],
@@ -125,7 +125,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
     {
       title: 'Contato do controlador',
       paragraphs: [
-        `Para exercer direitos ou esclarecer dúvidas sobre privacidade no ${APP_NAME}, utilize os canais de suporte disponíveis na plataforma.`,
+        `Controladora: ${COMPANY_LEGAL_NAME}. Para exercer direitos ou esclarecer dúvidas sobre privacidade no ${APP_NAME}, utilize os canais de suporte disponíveis na plataforma.`,
       ],
     },
   ],

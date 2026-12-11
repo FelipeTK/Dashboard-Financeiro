@@ -167,6 +167,30 @@ export async function listTransactions(period?: FinancePeriod) {
   return data ?? []
 }
 
+export type DueReminder = Pick<
+  Transaction,
+  'id' | 'description' | 'amount' | 'type' | 'occurred_on' | 'status'
+>
+
+/** Lançamentos pendentes do dia (pagar / receber). */
+export async function listDueRemindersForToday(isoDate = new Date().toISOString().slice(0, 10)) {
+  const day = isoDate.slice(0, 10)
+  const [year, month] = day.split('-').map(Number)
+  await ensureFixedTransactionsForPeriod({ year, month })
+
+  const { data, error } = await supabase
+    .from('transactions')
+    .select('id, description, amount, type, occurred_on, status')
+    .eq('occurred_on', day)
+    .eq('status', 'pending')
+    .eq('is_ignored', false)
+    .order('type', { ascending: true })
+    .order('description', { ascending: true })
+
+  if (error) throw error
+  return (data ?? []) as DueReminder[]
+}
+
 function periodFromISO(iso: string): FinancePeriod {
   const [year, month] = iso.slice(0, 10).split('-').map(Number)
   return { year, month }

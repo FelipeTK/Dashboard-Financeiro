@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { Bell, ChevronDown, LogOut, UserRound } from 'lucide-react'
+import { ChevronDown, LogOut, UserRound } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { AvatarEditorModal } from '../profile/AvatarEditorModal'
-import { MobileMenuButton } from './Sidebar'
+import { NotificationBell } from './NotificationBell'
 import { SearchBar } from './SearchBar'
 
 export function Header() {
@@ -28,12 +28,10 @@ export function Header() {
 
   return (
     <>
-      <header className="relative z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line-soft bg-surface/70 px-4 backdrop-blur-xl sm:px-6">
+      <header className="relative z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line-soft bg-surface px-4 pt-safe sm:px-6 lg:bg-surface/70 lg:backdrop-blur-xl lg:pt-0">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-sky/30 to-transparent" />
 
         <div className="flex min-w-0 items-center gap-3">
-          <MobileMenuButton />
-
           <div className="relative" ref={menuRef}>
             <motion.button
               type="button"
@@ -99,14 +97,7 @@ export function Header() {
             )}
           </div>
 
-          <button
-            type="button"
-            className="relative rounded-xl border border-line-soft bg-elevated/60 p-2.5 text-fog transition hover:border-sky/30 hover:text-sky"
-            aria-label="Notificações"
-          >
-            <Bell size={16} />
-            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-baby animate-pulse-soft" />
-          </button>
+          <NotificationBell />
         </div>
 
         <div className="flex flex-1 justify-end">

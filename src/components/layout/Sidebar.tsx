@@ -19,13 +19,17 @@ export function Sidebar({ variant = 'desktop' }: SidebarProps) {
   return (
     <motion.aside
       initial={false}
-      animate={{ width: isMobile ? 280 : isCollapsed ? 84 : 260 }}
+      animate={isMobile ? { width: '100%' } : { width: isCollapsed ? 84 : 260 }}
       transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-      className="relative z-40 flex h-full flex-col overflow-hidden border-r border-line-soft bg-panel/90 backdrop-blur-xl"
+      className={`relative z-40 flex h-full min-h-0 w-full flex-col overflow-hidden border-r border-line-soft ${
+        isMobile ? 'bg-panel' : 'bg-panel/90 backdrop-blur-xl'
+      }`}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(126,184,255,0.12),transparent_55%)]" />
+      {!isMobile && (
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(126,184,255,0.12),transparent_55%)]" />
+      )}
 
-      <div className="relative flex h-16 items-center justify-between px-4">
+      <div className="relative flex h-16 shrink-0 items-center justify-between px-4">
         <div className="flex min-w-0 items-center gap-3">
           <motion.div layout className="shrink-0">
             <BrandMark size="md" />
@@ -73,7 +77,7 @@ export function Sidebar({ variant = 'desktop' }: SidebarProps) {
         )}
       </div>
 
-      <nav className="relative mt-2 flex flex-1 flex-col gap-1 overflow-y-auto px-3 pb-4 scrollbar-thin">
+      <nav className="relative mt-2 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-3 pb-4 scrollbar-thin">
         <p
           className={`mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-fog/70 ${
             isCollapsed ? 'text-center' : ''
@@ -93,7 +97,7 @@ export function Sidebar({ variant = 'desktop' }: SidebarProps) {
         ))}
       </nav>
 
-      <div className="relative border-t border-line-soft p-3">
+      <div className="relative shrink-0 border-t border-line-soft p-3">
         <NavLink
           to="/configuracoes"
           onClick={isMobile ? closeMobile : undefined}
@@ -101,7 +105,7 @@ export function Sidebar({ variant = 'desktop' }: SidebarProps) {
         >
           {({ isActive }) => (
             <div
-              className={`relative flex items-center gap-3 overflow-hidden rounded-xl px-3 py-3 transition-colors ${
+              className={`relative flex min-h-11 items-center gap-3 overflow-hidden rounded-xl px-3 py-3 transition-colors ${
                 isActive ? 'bg-sky/15 text-baby' : 'text-fog hover:bg-mist/50 hover:text-cloud'
               } ${isCollapsed ? 'justify-center px-0' : ''}`}
             >

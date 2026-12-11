@@ -43,7 +43,7 @@ export function SidebarNavItem({ item, index, isCollapsed, isMobile }: SidebarNa
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 * index, duration: 0.35 }}
-            className={`relative flex items-center gap-3 overflow-hidden rounded-xl px-3 py-3 transition-colors ${
+            className={`relative flex min-h-11 items-center gap-3 overflow-hidden rounded-xl px-3 py-3 transition-colors touch-manipulation ${
               isActive ? 'bg-sky/15 text-baby' : 'text-fog hover:bg-mist/50 hover:text-cloud'
             } ${isCollapsed ? 'justify-center px-0' : ''}`}
           >
@@ -99,7 +99,9 @@ export function SidebarNavItem({ item, index, isCollapsed, isMobile }: SidebarNa
     >
       <button
         type="button"
-        onClick={() => {
+        onClick={(event) => {
+          event.preventDefault()
+          event.stopPropagation()
           if (isCollapsed) {
             setCollapsed(false)
             setOpen(true)
@@ -107,7 +109,7 @@ export function SidebarNavItem({ item, index, isCollapsed, isMobile }: SidebarNa
           }
           setOpen((prev) => !prev)
         }}
-        className={`group relative flex w-full items-center gap-3 overflow-hidden rounded-xl px-3 py-3 transition-colors ${
+        className={`group relative flex min-h-11 w-full items-center gap-3 overflow-hidden rounded-xl px-3 py-3 transition-colors touch-manipulation ${
           active ? 'bg-sky/10 text-baby' : 'text-fog hover:bg-mist/50 hover:text-cloud'
         } ${isCollapsed ? 'justify-center px-0' : ''}`}
         aria-expanded={open}

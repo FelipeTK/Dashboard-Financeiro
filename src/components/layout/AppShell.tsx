@@ -26,7 +26,7 @@ export function AppShell() {
       <div className="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <Header />
 
-        <main className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain bg-ink scrollbar-thin max-lg:pb-[calc(4rem+env(safe-area-inset-bottom,0px)+6px)] max-lg:pt-[calc(3.5rem+env(safe-area-inset-top,0px))]">
+        <main className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain bg-ink scrollbar-thin max-lg:pb-[calc(4rem+env(safe-area-inset-bottom,0px)+3px)] max-lg:pt-[calc(3.5rem+env(safe-area-inset-top,0px))]">
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}

@@ -141,7 +141,7 @@ export function AuthPage() {
   const [pending, setPending] = useState(false)
 
   if (!loading && user) {
-    return <Navigate to="/" replace />
+    return <Navigate to="/financeiro/visao-geral" replace />
   }
 
   const toggleMode = () => {

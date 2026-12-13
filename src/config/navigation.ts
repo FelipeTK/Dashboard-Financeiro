@@ -44,7 +44,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: 'inicio',
     label: 'Início',
-    path: '/',
+    path: '/inicio',
     icon: Home,
     keywords: ['inicio', 'home', 'bem vindo'],
   },

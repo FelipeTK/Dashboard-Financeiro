@@ -38,7 +38,8 @@ export default function App() {
 
               <Route element={<RequireAuth />}>
                 <Route element={<AppShell />}>
-                  <Route index element={<HomePage />} />
+                  <Route index element={<Navigate to="/financeiro/visao-geral" replace />} />
+                  <Route path="inicio" element={<HomePage />} />
                   <Route path="configuracoes" element={<AppSettingsPage />} />
 
                   <Route path="financeiro" element={<FinanceLayout />}>
@@ -78,7 +79,7 @@ export default function App() {
                 </Route>
               </Route>
 
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<Navigate to="/financeiro/visao-geral" replace />} />
             </Routes>
           </SidebarProvider>
         </AuthProvider>

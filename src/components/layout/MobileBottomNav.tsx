@@ -3,7 +3,7 @@ import {
   ArrowLeft,
   ArrowLeftRight,
   ChevronRight,
-  Home,
+  LayoutDashboard,
   MoreHorizontal,
   Target,
   X,
@@ -24,11 +24,14 @@ type TabDef = {
 
 const TABS: TabDef[] = [
   {
-    id: 'inicio',
-    label: 'Início',
-    path: '/',
-    icon: Home,
-    match: (pathname) => pathname === '/',
+    id: 'visao-geral',
+    label: 'Visão geral',
+    path: '/financeiro/visao-geral',
+    icon: LayoutDashboard,
+    match: (pathname) =>
+      pathname === '/' ||
+      pathname === '/financeiro' ||
+      pathname === '/financeiro/visao-geral',
   },
   {
     id: 'transacoes',
@@ -66,8 +69,7 @@ export function MobileBottomNav() {
   const [activeSection, setActiveSection] = useState<NavItem | null>(null)
 
   const mainTopics = useMemo(() => {
-    const topics = NAV_ITEMS.filter((item) => item.id !== 'inicio')
-    return [...topics, APP_SETTINGS_ITEM]
+    return [...NAV_ITEMS, APP_SETTINGS_ITEM]
   }, [])
 
   const closeMore = () => {

@@ -26,7 +26,7 @@ export default defineConfig({
         display: 'standalone',
         display_override: ['standalone'],
         orientation: 'portrait-primary',
-        start_url: '/',
+        start_url: '/financeiro/visao-geral',
         lang: 'pt-BR',
         categories: ['finance'],
         icons: [

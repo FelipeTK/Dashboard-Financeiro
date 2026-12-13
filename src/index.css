@@ -192,16 +192,30 @@
   }
 
   .mobile-topbar {
+    box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     background-color: var(--color-surface);
   }
 
   .mobile-tabbar {
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
     background-color: var(--color-surface);
   }
 
   @media (max-width: 1023px) {
+    header.mobile-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      width: 100%;
+      min-height: calc(3.5rem + env(safe-area-inset-top, 0px));
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+    }
+
     .mobile-tabbar {
       position: fixed;
       left: 0;
@@ -214,6 +228,9 @@
   @media (min-width: 1024px) {
     .mobile-topbar {
       padding-top: 0;
+      background-color: color-mix(in srgb, var(--color-surface) 70%, transparent);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
   }
 

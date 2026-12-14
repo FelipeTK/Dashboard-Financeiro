@@ -49,7 +49,7 @@ async function showBrowserNotification(reminders: DueReminder[]) {
   try {
     const registration = await navigator.serviceWorker?.getRegistration()
     if (registration?.showNotification) {
-      await registration.showNotification('Prisma — lembretes do dia', {
+      await registration.showNotification('Prisma Nexus — lembretes do dia', {
         body,
         icon: '/icons/icon-192.png',
         badge: '/icons/icon-192.png',
@@ -61,7 +61,7 @@ async function showBrowserNotification(reminders: DueReminder[]) {
     // fallback below
   }
 
-  new Notification('Prisma — lembretes do dia', {
+  new Notification('Prisma Nexus — lembretes do dia', {
     body,
     icon: '/icons/icon-192.png',
     tag: `prisma-due-${todayKey()}`,

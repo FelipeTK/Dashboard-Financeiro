@@ -3,6 +3,7 @@ import { useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'r
 import { formatCurrency } from '../../lib/format'
 import type { CategoryBreakdownItem } from '../../services/financeApi'
 import type { MoneyFlow } from '../../types/database'
+import { CategoryGlyph } from './CategoryGlyph'
 
 type CategoryBreakdownChartProps = {
   income: CategoryBreakdownItem[]
@@ -239,10 +240,7 @@ export function CategoryBreakdownChart({ income, expense }: CategoryBreakdownCha
                   className="min-w-[9.5rem] rounded-lg border border-line bg-surface px-2.5 py-1.5 shadow-xl shadow-void/30"
                 >
                   <div className="mb-1 flex items-center gap-2">
-                    <span
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: hovered.color }}
-                    />
+                    <CategoryGlyph icon={hovered.icon} color={hovered.color} />
                     <p className="truncate text-[11px] font-medium text-snow">{hovered.name}</p>
                   </div>
                   <p className="text-xs font-semibold text-baby">

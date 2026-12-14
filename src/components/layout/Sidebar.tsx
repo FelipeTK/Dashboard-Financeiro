@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, PanelLeftClose, PanelLeftOpen, Settings, X } from 'lucide-react'
+import { Menu, PanelLeftClose, Settings, X } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
-import { APP_NAME } from '../../config/brand'
+import { APP_SHORT_NAME, APP_SUBTITLE } from '../../config/brand'
 import { BrandMark } from '../brand/BrandMark'
 import { NAV_ITEMS } from '../../config/navigation'
 import { useSidebar } from '../../context/SidebarContext'
@@ -29,32 +29,47 @@ export function Sidebar({ variant = 'desktop' }: SidebarProps) {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(126,184,255,0.12),transparent_55%)]" />
       )}
 
-      <div className="relative flex h-16 shrink-0 items-center justify-between px-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <motion.div layout className="shrink-0">
+      <div
+        className={`relative flex h-16 shrink-0 items-center px-4 ${
+          isCollapsed ? 'justify-center' : 'justify-between'
+        }`}
+      >
+        {isCollapsed && !isMobile ? (
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            className="rounded-xl transition hover:opacity-90 active:scale-95"
+            aria-label="Expandir menu"
+          >
             <BrandMark size="md" />
-          </motion.div>
+          </button>
+        ) : (
+          <div className="flex min-w-0 items-center gap-3">
+            <motion.div layout className="shrink-0">
+              <BrandMark size="md" />
+            </motion.div>
 
-          <AnimatePresence initial={false}>
-            {!isCollapsed && (
-              <motion.div
-                key="brand"
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -8 }}
-                transition={{ duration: 0.2 }}
-                className="min-w-0"
-              >
-                <p className="truncate font-display text-sm font-bold tracking-wide text-snow">
-                  {APP_NAME}
-                </p>
-                <p className="truncate text-[11px] font-medium uppercase tracking-[0.18em] text-fog">
-                  Finanças
-                </p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+            <AnimatePresence initial={false}>
+              {!isCollapsed && (
+                <motion.div
+                  key="brand"
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="min-w-0"
+                >
+                  <p className="truncate font-display text-sm font-bold tracking-wide text-snow">
+                    {APP_SHORT_NAME}
+                  </p>
+                  <p className="truncate text-[11px] font-medium uppercase tracking-[0.18em] text-fog">
+                    {APP_SUBTITLE}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
 
         {isMobile ? (
           <button
@@ -66,14 +81,16 @@ export function Sidebar({ variant = 'desktop' }: SidebarProps) {
             <X size={18} />
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={toggleCollapsed}
-            className="rounded-lg p-2 text-fog transition hover:bg-mist/60 hover:text-sky"
-            aria-label={isCollapsed ? 'Expandir menu' : 'Retrair menu'}
-          >
-            {isCollapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
-          </button>
+          !isCollapsed && (
+            <button
+              type="button"
+              onClick={toggleCollapsed}
+              className="shrink-0 rounded-lg p-2 text-fog transition hover:bg-mist/60 hover:text-sky"
+              aria-label="Retrair menu"
+            >
+              <PanelLeftClose size={18} />
+            </button>
+          )
         )}
       </div>
 

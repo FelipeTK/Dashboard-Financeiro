@@ -1,4 +1,4 @@
-import { APP_LOGO_SRC, APP_NAME } from '../../config/brand'
+import { APP_LOGO_SRC, APP_NAME, APP_SHORT_NAME, APP_SUBTITLE } from '../../config/brand'
 
 type BrandMarkProps = {
   size?: 'sm' | 'md' | 'lg'
@@ -34,14 +34,14 @@ export function BrandMark({
               size === 'lg' ? 'text-xl' : 'text-sm'
             }`}
           >
-            {APP_NAME}
+            {APP_SHORT_NAME}
           </p>
           <p
             className={`truncate font-medium uppercase text-fog ${
               stacked ? 'text-xs tracking-[0.2em]' : 'text-[11px] tracking-[0.18em]'
             }`}
           >
-            Finanças
+            {APP_SUBTITLE}
           </p>
         </div>
       )}

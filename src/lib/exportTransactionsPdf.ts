@@ -46,7 +46,7 @@ export function exportTransactionsPdf(input: ExportTransactionsPdfInput) {
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(16)
   doc.setTextColor(15, 23, 42)
-  doc.text('Prisma', marginX, 18)
+  doc.text('Prisma Nexus', marginX, 18)
 
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(11)

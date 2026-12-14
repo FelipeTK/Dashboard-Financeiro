@@ -11,7 +11,7 @@ export function RequireAuth() {
   }
 
   if (loading) {
-    return <LoadingState variant="screen" label="Entrando no Prisma" />
+    return <LoadingState variant="screen" label="Entrando no Prisma Nexus" />
   }
 
   if (!user) {

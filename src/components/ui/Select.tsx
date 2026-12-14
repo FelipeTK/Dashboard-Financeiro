@@ -1,11 +1,13 @@
 import { ChevronDown } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { CategoryGlyph } from '../financeiro/CategoryGlyph'
 
 export type SelectOption = {
   value: string
   label: string
   disabled?: boolean
   color?: string
+  icon?: string
 }
 
 type SelectProps = {
@@ -24,7 +26,18 @@ type SelectProps = {
 const triggerClass =
   'flex h-10 w-full items-center justify-between gap-2 rounded-xl border border-line-soft bg-panel px-3 text-left text-sm outline-none transition focus:border-sky/40 disabled:cursor-not-allowed disabled:opacity-50'
 
-function ColorDot({ color, size = 'sm' }: { color?: string; size?: 'sm' | 'md' }) {
+function OptionMark({
+  color,
+  icon,
+  size = 'sm',
+}: {
+  color?: string
+  icon?: string
+  size?: 'sm' | 'md'
+}) {
+  if (icon) {
+    return <CategoryGlyph icon={icon} color={color} size={size} />
+  }
   if (!color) return null
   return (
     <span
@@ -100,7 +113,7 @@ export function Select({
         className={`${triggerClass} ${open ? 'border-sky/40' : ''}`}
       >
         <span className="flex min-w-0 items-center gap-2">
-          <ColorDot color={selected?.color} size="md" />
+          <OptionMark color={selected?.color} icon={selected?.icon} size="md" />
           <span className={selected ? 'truncate text-snow' : 'truncate text-fog'}>
             {selected?.label || placeholder}
           </span>
@@ -135,7 +148,7 @@ export function Select({
                       : 'text-snow hover:bg-sky/15 hover:text-baby'
                   }`}
                 >
-                  <ColorDot color={option.color} size="md" />
+                  <OptionMark color={option.color} icon={option.icon} size="md" />
                   <span className="truncate">{option.label}</span>
                 </button>
               </li>

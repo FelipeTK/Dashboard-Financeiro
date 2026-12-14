@@ -18,9 +18,9 @@ export default defineConfig({
         'icons/icon-512-maskable.png',
       ],
       manifest: {
-        name: 'Prisma',
-        short_name: 'Prisma',
-        description: 'Prisma — plataforma financeira moderna e intuitiva',
+        name: 'Prisma Nexus',
+        short_name: 'Prisma Nexus',
+        description: 'Prisma Nexus — plataforma financeira moderna e intuitiva',
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',

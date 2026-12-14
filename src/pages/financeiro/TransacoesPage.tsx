@@ -12,6 +12,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { CategoryGlyph } from '../../components/financeiro/CategoryGlyph'
 import { PageHeader } from '../../components/financeiro/PageHeader'
 import { StateBlock } from '../../components/financeiro/StateBlock'
 import { DatePicker } from '../../components/ui/DatePicker'
@@ -395,6 +396,7 @@ export function TransacoesPage() {
                   value: category.id,
                   label: category.name,
                   color: category.color,
+                  icon: category.icon,
                 })),
               ]}
             />
@@ -494,6 +496,7 @@ export function TransacoesPage() {
               value: category.id,
               label: category.name,
               color: category.color,
+              icon: category.icon,
             }))}
           />
           <DatePicker
@@ -697,12 +700,7 @@ export function TransacoesPage() {
                       >
                         <p className="text-sm font-medium text-snow">{tx.description}</p>
                         <p className="flex items-center gap-1.5 text-xs capitalize text-fog md:hidden">
-                          {category?.color ? (
-                            <span
-                              className="h-2 w-2 shrink-0 rounded-full"
-                              style={{ backgroundColor: category.color }}
-                            />
-                          ) : null}
+                          <CategoryGlyph icon={category?.icon} color={category?.color} />
                           {category?.name} · {formatDate(tx.occurred_on)}
                         </p>
                         {tx.notes ? (
@@ -710,12 +708,7 @@ export function TransacoesPage() {
                         ) : null}
                       </button>
                       <p className="hidden items-center gap-2 text-sm text-cloud md:flex">
-                        {category?.color ? (
-                          <span
-                            className="h-2.5 w-2.5 shrink-0 rounded-full"
-                            style={{ backgroundColor: category.color }}
-                          />
-                        ) : null}
+                        <CategoryGlyph icon={category?.icon} color={category?.color} />
                         {category?.name}
                       </p>
                       <p className="hidden text-sm text-cloud md:block">{account?.name}</p>

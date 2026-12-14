@@ -301,7 +301,7 @@ export function AuthPage() {
                         <p className="mt-2 text-sm text-fog">
                           {mode === 'login'
                             ? 'Acesse sua conta para continuar.'
-                            : 'Preencha os dados para começar no Prisma.'}
+                            : 'Preencha os dados para começar no Prisma Nexus.'}
                         </p>
 
                         {!configured && (

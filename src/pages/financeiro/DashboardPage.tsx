@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Landmark, PiggyBank } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CategoryBreakdownChart } from '../../components/financeiro/CategoryBreakdownChart'
+import { CategoryGlyph } from '../../components/financeiro/CategoryGlyph'
 import { MetricCard } from '../../components/financeiro/MetricCard'
 import { MonthlyBalanceChart } from '../../components/financeiro/MonthlyBalanceChart'
 import { PageHeader } from '../../components/financeiro/PageHeader'
@@ -121,11 +122,18 @@ export function FinanceiroDashboardPage() {
                         transition={{ delay: 0.05 * index }}
                         className="flex items-center justify-between gap-3 rounded-xl border border-transparent bg-panel/50 px-3 py-3 transition hover:border-line-soft"
                       >
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-snow">{tx.description}</p>
-                          <p className="truncate text-xs text-fog">
-                            {category?.name} · {account?.name} · {formatDate(tx.occurred_on)}
-                          </p>
+                        <div className="flex min-w-0 items-center gap-3">
+                          <CategoryGlyph
+                            icon={category?.icon}
+                            color={category?.color}
+                            size="md"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium text-snow">{tx.description}</p>
+                            <p className="truncate text-xs text-fog">
+                              {category?.name} · {account?.name} · {formatDate(tx.occurred_on)}
+                            </p>
+                          </div>
                         </div>
                         <p
                           className={`shrink-0 text-sm font-semibold ${

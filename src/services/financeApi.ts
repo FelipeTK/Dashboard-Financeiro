@@ -356,6 +356,7 @@ export type CategoryBreakdownItem = {
   categoryId: string
   name: string
   color: string
+  icon: string
   amount: number
   count: number
   share: number
@@ -404,6 +405,7 @@ function buildCategoryBreakdown(
         categoryId,
         name: category?.name ?? 'Sem categoria',
         color: category?.color ?? '#7eb8ff',
+        icon: category?.icon ?? 'Circle',
         amount: round2(item.amount),
         count: item.count,
         share: totalAmount > 0 ? item.amount / totalAmount : 0,
